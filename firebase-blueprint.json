@@ -1,0 +1,148 @@
+{
+  "entities": {
+    "product": {
+      "title": "Product",
+      "description": "An eCommerce product",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "price": { "type": "number" },
+        "description": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "stock": { "type": "number" }
+      },
+      "required": ["id", "name", "category", "price", "imageUrl"]
+    },
+    "order": {
+      "title": "Order",
+      "description": "A customer order",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "customerAddress": { "type": "string" },
+        "items": { "type": "array" },
+        "totalAmount": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "ready_to_ship", "shipped", "delivered", "cancelled"] },
+        "timestamp": { "type": "number" },
+        "paymentReceiptUrl": { "type": "string" }
+      },
+      "required": ["id", "customerName", "customerPhone", "items", "totalAmount", "status", "timestamp"]
+    },
+    "user": {
+      "title": "User",
+      "description": "A user profile with roles",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["super_admin", "admin", "viewer"] }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "change_request": {
+      "title": "Change Request",
+      "description": "A proposed change that needs approval",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "type": { "type": "string", "enum": ["add", "edit", "delete"] },
+        "targetId": { "type": "string" },
+        "data": { "type": "object" },
+        "requesterUid": { "type": "string" },
+        "requesterEmail": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "timestamp": { "type": "number" }
+      },
+      "required": ["type", "requesterUid", "status", "timestamp"]
+    },
+    "category": {
+      "title": "Category",
+      "description": "A product category",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" }
+      },
+      "required": ["id", "name"]
+    },
+    "admin_account": {
+      "title": "Admin Account",
+      "description": "Custom administrator account managed by Super Admin",
+      "type": "object",
+      "properties": {
+        "username": { "type": "string" },
+        "password": { "type": "string" },
+        "role": { "type": "string", "enum": ["super_admin", "admin"] }
+      },
+      "required": ["username", "password", "role"]
+    },
+    "party": {
+      "title": "Party",
+      "description": "A customer or business entity with a credit balance",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "address": { "type": "string" },
+        "phone": { "type": "string" },
+        "balance": { "type": "number" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["id", "name", "balance"]
+    },
+    "ledger_entry": {
+      "title": "Ledger Entry",
+      "description": "A financial transaction for a party",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "partyId": { "type": "string" },
+        "orderId": { "type": "string" },
+        "date": { "type": "number" },
+        "description": { "type": "string" },
+        "amount": { "type": "number" },
+        "balanceAfter": { "type": "number" },
+        "type": { "type": "string", "enum": ["sale", "payment", "return"] }
+      },
+      "required": ["partyId", "date", "amount", "balanceAfter", "type"]
+    }
+  },
+  "firestore": {
+    "products": {
+      "schema": "product",
+      "description": "Collection of products"
+    },
+    "orders": {
+      "schema": "order",
+      "description": "Collection of orders"
+    },
+    "users": {
+      "schema": "user",
+      "description": "Collection of user profiles"
+    },
+    "change_requests": {
+      "schema": "change_request",
+      "description": "Queue for admin approvals"
+    },
+    "categories": {
+      "schema": "category",
+      "description": "Collection of product categories"
+    },
+    "admin_accounts": {
+      "schema": "admin_account",
+      "description": "Collection of custom admin login accounts"
+    },
+    "parties": {
+      "schema": "party",
+      "description": "Collection of customer parties"
+    },
+    "ledger": {
+      "schema": "ledger_entry",
+      "description": "Collection of financial ledger entries"
+    }
+  }
+}
